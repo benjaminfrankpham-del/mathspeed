@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MathSpeed</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVIGATION
+         ========================================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span class="logo-icon">
+                +
+            </span>
+
+            <span>
+                mathspeed
+            </span>
+
+        </div>
+
+
+        <nav>
+
+    <a
+        id="test-link"
+        class="active"
+    >
+        play
+    </a>
+
+    <a id="leaderboard-link">
+        leaderboard
+    </a>
+
+    <!-- <a>
+        about
+    </a> -->
+
+</nav>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN CONTAINER
+         ========================================= -->
+
+    <main class="game-container">
+
+
+        <!-- =====================================
+             START SCREEN
+             ===================================== -->
+
+        <section
+            id="start-screen"
+            class="screen"
+        >
+
+            <!-- Top Statistics -->
+
+            <section class="stats">
+
+                <div class="stat">
+
+                    <span class="label">
+                        time
+                    </span>
+
+                    <span id="start-timer">
+                        30:00
+                    </span>
+
+                </div>
+
+
+                <div class="stat center">
+
+                    <span class="label">
+                        problems
+                    </span>
+
+                    <span id="start-problem-count">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="stat right">
+
+                    <span class="label">
+                        score
+                    </span>
+
+                    <span id="start-score">
+                        0.0
+                    </span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Game Area -->
+
+            <section class="game start-game">
+
+
+                <!-- Preview Problem -->
+
+                <div
+                    id="preview-problem"
+                    class="problem"
+                ></div>
+
+
+                <!-- Answer Area -->
+
+                <div class="answer-container">
+
+                    <span>
+                        =
+                    </span>
+
+                    <input
+                        id="preview-answer"
+                        type="number"
+                        autocomplete="off"
+                        disabled
+                    >
+
+                </div>
+
+
+                <!-- Start Message -->
+
+                <div
+                    id="start-message"
+                    class="start-message"
+                >
+
+                    <div class="start-title">
+                    </div>
+
+                    <div class="start-subtitle">
+                        press ENTER to start
+                    </div>
+
+                </div>
+
+                <div
+                    id="restart-hint"
+                    class="restart-hint"
+                >
+                    tab + enter to restart
+                </div>
+
+
+                <!-- Restart -->
+
+                <button
+                    id="restart"
+                    class="restart"
+                    type="button"
+                    aria-label="Restart test"
+                >
+                    ↻
+                </button>
+
+
+            </section>
+
+
+
+            <!-- Bottom Statistics -->
+
+            <section class="bottom-stats">
+
+                <div>
+
+                    <span class="label">
+                        accuracy
+                    </span>
+
+                    <span id="start-accuracy">
+                        100%
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        correct
+                    </span>
+
+                    <span id="start-correct">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        incorrect
+                    </span>
+
+                    <span id="start-incorrect">
+                        0
+                    </span>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             GAME SCREEN
+             ===================================== -->
+
+        <section
+            id="game-screen"
+            class="screen"
+            style="display: none;"
+        >
+
+
+            <!-- Top Statistics -->
+
+            <section class="stats">
+
+                <div class="stat">
+
+                    <span class="label">
+                        time
+                    </span>
+
+                    <span id="timer">
+                        30:00
+                    </span>
+
+                </div>
+
+
+                <div class="stat center">
+
+                    <span class="label">
+                        problems
+                    </span>
+
+                    <span id="problem-count">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="stat right">
+
+                    <span class="label">
+                        score
+                    </span>
+
+                    <span id="score">
+                        0.0
+                    </span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Game Area -->
+
+            <section class="game">
+
+
+                <!-- Problem -->
+
+                <div
+                    id="problem"
+                    class="problem"
+                ></div>
+
+
+                <!-- Answer -->
+
+                <div class="answer-container">
+
+                    <span>
+                        =
+                    </span>
+
+                    <input
+                        id="answer"
+                        type="number"
+                        autocomplete="off"
+                        disabled
+                    >
+
+                </div>
+
+
+                <!-- Message -->
+
+                <div
+                    id="message"
+                    class="message"
+                ></div>
+
+
+                <!-- Restart -->
+
+                <button
+                    id="game-restart"
+                    class="restart"
+                    type="button"
+                    aria-label="Restart test"
+                >
+                    ↻
+                </button>
+
+
+            </section>
+
+
+
+            <!-- Bottom Statistics -->
+
+            <section class="bottom-stats">
+
+                <div>
+
+                    <span class="label">
+                        accuracy
+                    </span>
+
+                    <span id="accuracy">
+                        100%
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        correct
+                    </span>
+
+                    <span id="correct">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        incorrect
+                    </span>
+
+                    <span id="incorrect">
+                        0
+                    </span>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             RESULTS SCREEN
+             ===================================== -->
+
+        <section
+            id="results-screen"
+            class="screen"
+            style="display: none;"
+        >
+
+            <div class="results-content">
+
+
+                <div class="results-title">
+                    test complete
+                </div>
+
+
+                <div
+                    id="final-score"
+                    class="final-score"
+                >
+                    0.0
+                </div>
+
+
+                <div class="final-score-label">
+                    score
+                </div>
+
+
+                <div class="result-stats">
+
+
+                    <div>
+
+                        <span class="label">
+                            problems
+                        </span>
+
+                        <span id="final-problems">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="label">
+                            accuracy
+                        </span>
+
+                        <span id="final-accuracy">
+                            0%
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="label">
+                            correct
+                        </span>
+
+                        <span id="final-correct">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="label">
+                            incorrect
+                        </span>
+
+                        <span id="final-incorrect">
+                            0
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="name-prompt">
+                    enter your name
+                </div>
+
+
+                <input
+                    id="player-name"
+                    class="player-name"
+                    type="text"
+                    maxlength="3"
+                    placeholder="ABC"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="submit-score"
+                    class="submit-score"
+                    type="button"
+                >
+                    submit score
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             LEADERBOARD SCREEN
+             ===================================== -->
+
+        <section
+            id="leaderboard-screen"
+            class="screen"
+            style="display: none;"
+        >
+
+            <div class="leaderboard-content">
+
+
+                <div class="results-title">
+                    leaderboard
+                </div>
+
+
+                <div
+                    id="leaderboard"
+                    class="leaderboard"
+                ></div>
+
+
+                <button
+                    id="play-again"
+                    class="restart"
+                    type="button"
+                >
+                    ↻
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+         ========================================= -->
+
+    <script src="js/problems.js"></script>
+
+    <script src="js/scoring.js"></script>
+
+    <script src="js/timer.js"></script>
+
+    <script src="js/ui.js"></script>
+
+    <script src="js/results.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/leaderboard.js"></script>
+
+    <script src="js/game.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,864 @@
+/* =========================================
+   MATHTYPE - MAIN STYLES
+   ========================================= */
+
+
+/* ---------- Reset ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ---------- Base ---------- */
+
+body {
+    background: #12161C;
+    color: #D7DEE8;
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+}
+
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+}
+
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    color: #D7DEE8;
+}
+
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #4C9AFF;
+    border-radius: 9px;
+
+    color: #4C9AFF;
+
+    font-size: 24px;
+
+    transition: 0.2s ease;
+}
+
+
+.logo:hover .logo-icon {
+    background: #4C9AFF;
+    color: #12161C;
+}
+
+
+/* Navigation links */
+
+.navbar nav {
+    display: flex;
+
+    gap: 32px;
+}
+
+
+.navbar nav a {
+    color: #727B87;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+
+.navbar nav a:hover {
+    color: #D7DEE8;
+}
+
+
+.navbar nav a.active {
+    color: #4C9AFF;
+}
+
+
+/* ---------- Main Container ---------- */
+
+.game-container {
+    width: min(1100px, 90%);
+
+    margin: 70px auto 0;
+}
+
+
+/* ---------- Top Stats ---------- */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        1fr;
+
+    align-items: center;
+}
+
+
+.stat {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.stat.center {
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.stat.right {
+    align-items: flex-end;
+
+    text-align: right;
+}
+
+
+/* Labels */
+
+.label {
+    color: #727B87;
+
+    font-size: 13px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* Statistic numbers */
+
+.stat > span:last-child {
+    color: #4C9AFF;
+
+    font-size: 28px;
+
+    font-weight: 500;
+}
+
+
+/* ---------- Game Area ---------- */
+
+.game {
+    min-height: 420px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* Math problem */
+
+.problem {
+    color: #D7DEE8;
+
+    font-size: 58px;
+
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+
+
+/* Answer area */
+
+.answer-container {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    color: #727B87;
+
+    font-size: 45px;
+}
+
+
+/* Answer input */
+
+.answer-container input {
+    width: 190px;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 3px solid #2A313B;
+
+    outline: none;
+
+    color: #4C9AFF;
+
+    font-family: inherit;
+
+    font-size: 45px;
+
+    text-align: center;
+
+    transition:
+        border-color 0.2s ease;
+}
+
+
+/* Input focus */
+
+.answer-container input:focus {
+    border-bottom-color: #4C9AFF;
+}
+
+
+/* Remove number input arrows */
+
+.answer-container input::-webkit-outer-spin-button,
+.answer-container input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+.answer-container input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+
+/* ---------- Feedback ---------- */
+
+.message {
+    height: 25px;
+
+    margin-top: 24px;
+
+    color: #727B87;
+
+    font-size: 14px;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.message.correct {
+    color: #61D095;
+}
+
+
+.message.incorrect {
+    color: #E57373;
+}
+
+
+/* ---------- Bottom Stats ---------- */
+
+.bottom-stats {
+    border-top: 1px solid #2A313B;
+
+    padding-top: 24px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 90px;
+}
+
+
+.bottom-stats div {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+.bottom-stats div span:last-child {
+    color: #D7DEE8;
+
+    font-size: 17px;
+}
+
+
+/* ---------- Restart ---------- */
+
+.restart {
+    display: block;
+
+    margin: 15px auto 0;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: #727B87;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 22px;
+
+    line-height: 32px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.restart:hover {
+    color: #4C9AFF;
+
+    transform: rotate(-45deg);
+}
+
+
+.restart:focus {
+    outline: none;
+}
+
+
+.restart:focus-visible {
+    outline: 1px solid #4C9AFF;
+
+    outline-offset: 4px;
+
+    border-radius: 4px;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+
+    .navbar nav {
+        display: none;
+    }
+
+
+    .game-container {
+        width: 90%;
+
+        margin-top: 40px;
+    }
+
+
+    .problem {
+        font-size: 40px;
+    }
+
+
+    .answer-container {
+        font-size: 35px;
+    }
+
+
+    .answer-container input {
+        width: 140px;
+
+        font-size: 35px;
+    }
+
+
+    .bottom-stats {
+        gap: 35px;
+    }
+
+}
+
+/* =========================================
+   RESULTS SCREEN
+   ========================================= */
+
+.results {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 10px;
+}
+
+
+.final-score {
+    color: #4C9AFF;
+
+    font-size: 72px;
+
+    line-height: 1;
+
+    margin-bottom: 2px;
+}
+
+
+.final-score-label {
+    color: #727B87;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+
+.result-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 45px;
+
+    padding: 25px 0;
+
+    border-top: 1px solid #2A313B;
+
+    border-bottom: 1px solid #2A313B;
+}
+
+
+.result-stats div {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+.result-stats div span:last-child {
+    color: #D7DEE8;
+
+    font-size: 18px;
+}
+
+
+.name-prompt {
+    color: #727B87;
+
+    font-size: 13px;
+
+    margin-top: 20px;
+}
+
+
+.player-name {
+    width: 100px;
+
+    padding: 10px;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 2px solid #2A313B;
+
+    outline: none;
+
+    color: #4C9AFF;
+
+    font-family: inherit;
+
+    font-size: 28px;
+
+    text-align: center;
+
+    text-transform: uppercase;
+}
+
+
+.player-name:focus {
+    border-bottom-color: #4C9AFF;
+}
+
+
+.submit-score {
+    margin-top: 10px;
+
+    padding: 10px 24px;
+
+    background: transparent;
+
+    border: 1px solid #2A313B;
+
+    border-radius: 6px;
+
+    color: #727B87;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.submit-score:hover {
+    border-color: #4C9AFF;
+
+    color: #4C9AFF;
+
+    background: #1A2028;
+}
+
+
+/* =========================================
+   LEADERBOARD
+   ========================================= */
+
+.leaderboard {
+    width: min(600px, 90vw);
+
+    margin-top: 20px;
+}
+
+
+.leaderboard-header,
+.leaderboard-row {
+    display: grid;
+
+    grid-template-columns:
+        70px
+        1fr
+        120px;
+
+    align-items: center;
+
+    padding: 13px 20px;
+}
+
+
+.leaderboard-header {
+    color: #727B87;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    border-bottom: 1px solid #2A313B;
+}
+
+
+.leaderboard-row {
+    color: #D7DEE8;
+
+    border-bottom: 1px solid #1A2028;
+
+    font-size: 16px;
+}
+
+
+.leaderboard-row span:first-child {
+    color: #727B87;
+}
+
+
+.leaderboard-row span:nth-child(2) {
+    color: #4C9AFF;
+
+    font-weight: 600;
+}
+
+
+.leaderboard-row span:last-child {
+    text-align: right;
+}
+
+/* =========================================
+   GAME FEEDBACK ANIMATIONS
+   ========================================= */
+
+
+/* Correct answer */
+
+.correct-animation {
+    animation: correctPulse 0.25s ease;
+}
+
+
+@keyframes correctPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* Incorrect answer */
+
+.incorrect-animation {
+    animation: incorrectShake 0.25s ease;
+
+    border-bottom-color: #E57373 !important;
+}
+
+
+@keyframes incorrectShake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    50% {
+        transform: translateX(7px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+/* =========================================
+   SCREEN SYSTEM
+   ========================================= */
+
+.screen {
+    width: 100%;
+
+    min-height: 500px;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================================
+   START SCREEN
+   ========================================= */
+
+.start-content {
+    text-align: center;
+}
+
+
+.start-title {
+    color: #D7DEE8;
+
+    font-size: 58px;
+
+    margin-bottom: 20px;
+}
+
+
+.start-subtitle {
+    color: #727B87;
+
+    font-size: 14px;
+
+    transition: color 0.2s ease;
+}
+
+
+.start-subtitle:hover {
+    color: #4C9AFF;
+}
+
+
+/* =========================================
+   RESULTS SCREEN
+   ========================================= */
+
+.results-content {
+    width: min(700px, 90%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.results-title {
+    color: #D7DEE8;
+
+    font-size: 22px;
+
+    margin-bottom: 30px;
+}
+
+
+.results-content .final-score {
+    font-size: 80px;
+
+    color: #4C9AFF;
+}
+
+
+.results-content .final-score-label {
+    margin-bottom: 35px;
+}
+
+
+.results-content .result-stats {
+    width: 100%;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   LEADERBOARD SCREEN
+   ========================================= */
+
+.leaderboard-content {
+    width: min(650px, 90%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.leaderboard-content .results-title {
+    margin-bottom: 35px;
+}
+
+
+.leaderboard-content .leaderboard {
+    width: 100%;
+
+    margin: 0;
+}
+
+
+.leaderboard-content .restart {
+    margin-top: 40px;
+}
+
+/* =========================================
+   SCREEN DISPLAY FIX
+   ========================================= */
+
+#game-screen {
+    width: 100%;
+}
+
+#start-screen,
+#results-screen,
+#leaderboard-screen {
+    width: 100%;
+    min-height: 500px;
+}
+
+/* Start screen positioning */
+
+#start-screen .game {
+    min-height: 420px;
+}
+
+#start-screen .start-content {
+    text-align: center;
+}
+
+#start-screen .start-title {
+    color: #D7DEE8;
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+#start-screen .start-subtitle {
+    color: #727B87;
+    font-size: 14px;
+}
+
+/* =========================================
+   RESTART HINT
+   ========================================= */
+
+.restart-hint {
+    color: #727B87;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
